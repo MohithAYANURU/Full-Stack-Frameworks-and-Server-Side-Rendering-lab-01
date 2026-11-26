@@ -1,15 +1,13 @@
-import Link from "next/link";
+import { TopMovies } from "@/components/top-movies";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
   return (
-    <main className="mx-auto w-full max-w-2xl p-8">
-      <h1 className="text-3xl font-bold">Train smarter with LiftLog</h1>
-      <p className="mt-2">
-        Keep a simple record of your workouts, sets, and personal records.
-      </p>
-      <Link href="/exercises" className="mt-6 inline-block underline">
-        Browse exercises
-      </Link>
+    <main className="mx-auto w-full max-w-2xl flex-1 p-8">
+      <h1 className="text-3xl font-bold">Movie Night</h1>
+      <p className="mt-2">Browse the shortlist and vote for the movie to watch tonight.</p>
+      <TopMovies />
     </main>
   );
 }

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
-import { NavLink } from "@/components/nav-link";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -16,10 +15,10 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "LiftLog",
-    template: "%s | LiftLog",
+    default: "Movie Night",
+    template: "%s | Movie Night",
   },
-  description: "Track your training and share your progress with LiftLog",
+  description: "Browse movies and vote for tonight's pick.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -30,15 +29,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <header className="border-b">
-          <div className="mx-auto flex w-full max-w-2xl items-center justify-between p-4">
+          <nav className="mx-auto flex w-full max-w-2xl gap-5 p-4" aria-label="Main navigation">
             <Link href="/" className="font-bold">
-              LiftLog
+              Movie Night
             </Link>
-            <nav className="flex gap-4">
-              <NavLink href="/">Home</NavLink>
-              <NavLink href="/exercises">Exercises</NavLink>
-            </nav>
-          </div>
+            <Link href="/movies" className="underline">
+              Movies
+            </Link>
+            <Link href="/movies-client" className="underline">
+              Client-rendered
+            </Link>
+          </nav>
         </header>
         {children}
       </body>
