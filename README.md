@@ -36,3 +36,14 @@ curl -i -X DELETE http://localhost:3000/api/movies/2/reviews/1
 ```
 
 After testing writes, restore the seed data with `npm run reset-data`. Build and run the production app with `npm run build` and `npm start`; static movie pages are generated at build time and revalidated when a review changes.
+
+## Milestone 2 read/write routes
+
+The client-rendered `/movies-client` page calls `GET /api/movies`; the vote button on a movie page calls `POST /api/votes`. Both use same-origin URLs. Server Components read data through `lib/movies.ts` directly instead of making HTTP requests to this app's own API.
+
+| Method | URL | Request | Responses |
+|---|---|---|---|
+| GET | `/api/movies` | Optional `genre` query parameter; no body | `200` with a movie array; `400` if `genre` is empty; `500` on a server error |
+| POST | `/api/votes` | JSON: `{"movieId":2}` | `201` with the updated vote; `400` for malformed JSON; `422` for invalid fields; `404` if the movie does not exist; `500` on a server error |
+
+The client pages handle loading, error, empty, and success states. Review writes call `revalidatePath`, and the review form calls `router.refresh()` so the movie page shows the updated list.
