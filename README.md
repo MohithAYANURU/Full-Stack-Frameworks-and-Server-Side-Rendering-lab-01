@@ -1,12 +1,17 @@
 # Movie Night
 
-Movie Night is a Next.js app that serves its movie data through Route Handlers. The client-rendered page calls the same-origin API, and votes and reviews are stored in JSON files under `data/`.
+Movie Night is a Next.js app that serves its movie data through Route Handlers. The client-rendered page calls the same-origin API, and movies, votes and reviews are stored in PostgreSQL through Prisma.
 
 ## Run locally
 
+Docker Desktop must be running.
+
 ```bash
-npm install
-npm run reset-data
+docker compose up -d        # PostgreSQL 17 on localhost:5433
+cp .env.example .env        # DATABASE_URL
+npm ci                      # postinstall runs prisma generate
+npx prisma migrate deploy   # creates the tables
+npm run reset-data          # seeds data/seed/*.json
 npm run dev
 ```
 
@@ -35,7 +40,7 @@ curl -i -X PUT -H "Content-Type: application/json" -d '{"author":"Sam","rating":
 curl -i -X DELETE http://localhost:3000/api/movies/2/reviews/1
 ```
 
-After testing writes, restore the seed data with `npm run reset-data`. Build and run the production app with `npm run build` and `npm start`; static movie pages are generated at build time and revalidated when a review changes.
+After testing writes, restore the seed data with `npm run reset-data`. Build and run the production app with `npm run build` and `npm start` while the database is running; static movie pages are generated from the database at build time and revalidated when a review changes.
 
 ## Milestone 2 read/write routes
 
