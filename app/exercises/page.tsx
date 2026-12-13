@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ExerciseList } from "@/components/exercise-list";
+import { NewExerciseForm } from "@/components/new-exercise-form";
 import { getExercises } from "@/lib/exercises";
 
 export const metadata: Metadata = {
@@ -17,6 +18,7 @@ export default async function ExercisesPage() {
         Choose an exercise to see how it fits into your training.
       </p>
       <ExerciseList exercises={exercises} />
+      <NewExerciseForm />
     </main>
   );
 }

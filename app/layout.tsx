@@ -37,6 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <nav className="flex gap-4">
               <NavLink href="/">Home</NavLink>
               <NavLink href="/exercises">Exercises</NavLink>
+              <NavLink href="/workouts">Workouts</NavLink>
             </nav>
           </div>
         </header>
