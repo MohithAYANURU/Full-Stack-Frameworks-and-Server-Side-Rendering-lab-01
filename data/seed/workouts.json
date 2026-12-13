@@ -1,0 +1,31 @@
+[
+  {
+    "date": "2026-12-07",
+    "notes": "Leg day, felt strong.",
+    "kudos": 3,
+    "sets": [
+      { "exercise": "barbell-squat", "reps": 5, "weightKg": 100 },
+      { "exercise": "barbell-squat", "reps": 5, "weightKg": 100 },
+      { "exercise": "romanian-deadlift", "reps": 8, "weightKg": 70 }
+    ]
+  },
+  {
+    "date": "2026-12-09",
+    "notes": "Push day.",
+    "kudos": 1,
+    "sets": [
+      { "exercise": "bench-press", "reps": 5, "weightKg": 80 },
+      { "exercise": "bench-press", "reps": 4, "weightKg": 82.5 },
+      { "exercise": "overhead-press", "reps": 6, "weightKg": 45 }
+    ]
+  },
+  {
+    "date": "2026-12-11",
+    "notes": "",
+    "kudos": 0,
+    "sets": [
+      { "exercise": "deadlift", "reps": 3, "weightKg": 140 },
+      { "exercise": "pull-up", "reps": 8, "weightKg": 0 }
+    ]
+  }
+]

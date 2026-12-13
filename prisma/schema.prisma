@@ -1,0 +1,58 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// No login yet: the seed creates one demo user, who owns every workout.
+// Register and login come in a later milestone, on this same model.
+model User {
+  id        Int       @id @default(autoincrement())
+  email     String    @unique
+  username  String    @unique
+  createdAt DateTime  @default(now())
+  workouts  Workout[]
+}
+
+model Exercise {
+  id          Int          @id @default(autoincrement())
+  slug        String       @unique
+  name        String       @unique
+  muscleGroup String
+  description String
+  sets        WorkoutSet[]
+}
+
+model Workout {
+  id        Int          @id @default(autoincrement())
+  date      DateTime     @db.Date
+  notes     String       @default("")
+  // Kudos from people who see the workout: always written with increment
+  kudos     Int          @default(0)
+  createdAt DateTime     @default(now())
+  userId    Int
+  // Deleting a user deletes their workouts
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sets      WorkoutSet[]
+
+  @@index([userId, date])
+}
+
+model WorkoutSet {
+  id         Int      @id @default(autoincrement())
+  reps       Int
+  weightKg   Decimal  @db.Decimal(6, 2)
+  createdAt  DateTime @default(now())
+  workoutId  Int
+  // A set has no meaning without its workout: deleting the workout deletes its sets
+  workout    Workout  @relation(fields: [workoutId], references: [id], onDelete: Cascade)
+  exerciseId Int
+  // Restrict: an exercise that appears in someone's history cannot be deleted
+  exercise   Exercise @relation(fields: [exerciseId], references: [id], onDelete: Restrict)
+
+  @@index([workoutId])
+  @@index([exerciseId])
+}
