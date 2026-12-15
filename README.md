@@ -2,7 +2,9 @@
 
 LiftLog is a workout tracker built with Next.js. Lifters log their workouts and the sets of each workout (exercise, reps, weight), browse an exercise library, and give kudos to a workout. The data lives in PostgreSQL, through Prisma, and the browser reads and writes it through the Route Handlers of the app.
 
-There is no login yet: every request acts as the demo user created by the seed (`lib/current-user.ts`). Register and login come in a later milestone.
+There is no login, as the course brief allows: every request acts as the demo user created by the seed (`lib/current-user.ts`).
+
+**To run the app, follow [`SETUP.md`](SETUP.md)**: every step, the expected output, and the fixes for common problems.
 
 ## Run from a fresh clone
 
